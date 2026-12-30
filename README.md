@@ -1,6 +1,8 @@
 # Prescribing negative Gaussian curvature and geodesic curvature on the disk
 
-**Mingyuan Zhu** · Lean 4 formalization · Manuscript in preparation
+**Mingyuan Zhu** · Lean 4 formalization
+
+I will prepare a manuscript presenting these results and their proofs as soon as possible.
 
 [Main results (one-page PDF)](output/pdf/Results.pdf) · [Lean statements](Checks/MainResults.lean)
 

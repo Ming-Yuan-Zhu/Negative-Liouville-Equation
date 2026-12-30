@@ -1,0 +1,91 @@
+% Compile with pdflatex Results.tex.
+\documentclass[11pt,a4paper,leqno]{article}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage[T1]{fontenc}
+\usepackage[margin=28mm,top=25mm,bottom=24mm]{geometry}
+\usepackage{amsmath,newpxtext,newpxmath}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Prescribing negative Gaussian curvature and geodesic curvature on the disk},
+  pdfauthor={Mingyuan Zhu},pdfsubject={Main results}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\linespread{1.06}
+\newcommand{\D}{\mathbb D}
+\newcommand{\bd}{\partial\D}
+\newcommand{\cl}{\overline{\D}}
+\newcommand{\ratio}{\mathfrak D}
+\newcommand{\thm}[2]{\par\addvspace{12pt}\textbf{Theorem #1} (#2)\textbf{.}\enspace}
+\begin{document}
+\begin{center}
+{\Large\bfseries Prescribing negative Gaussian curvature\\[3pt]
+and geodesic curvature on the disk\par}
+\medskip
+{\scshape Mingyuan Zhu}
+\end{center}
+\medskip
+
+Let $\D$ be the unit disk in $\mathbb R^2$ and $\nu$ the outward unit normal. We consider
+\begin{equation}\label{eq:problem}
+\begin{cases}
+-\Delta u=2K(x)e^u & \text{in }\D,\\[3pt]
+\dfrac{\partial u}{\partial\nu}+2=2h(x)e^{u/2} & \text{on }\bd .
+\end{cases}
+\end{equation}
+For $K<0$ on $\cl$, we write
+\[
+    \ratio(x)=\frac{h(x)}{\sqrt{|K(x)|}},\qquad x\in\bd .
+\]
+
+\thm{1}{Existence}
+Let $K\in C^\infty(\cl)$ and $h\in C^\infty(\bd)$ satisfy $K<0$ on $\cl$ and $\ratio>1$ on $\bd$.
+Let $H$ be the harmonic extension of $h$ to $\D$ and define, near $\bd$,
+\[
+    \Phi(x)=H(x)+\sqrt{H(x)^2+K(x)}.
+\]
+Suppose that
+\[
+    \nabla\Phi(x)\ne0\quad\text{for all }x\in\bd
+    \qquad\text{and}\qquad
+    \deg_B(\nabla\Phi,\D,0)\ne0.
+\]
+Then \eqref{eq:problem} admits a solution $u\in C^1(\cl)\cap C^\infty(\D)$.
+
+The Brouwer degree is computed using any continuous extension of $\nabla\Phi|_{\bd}$ to $\cl$.
+It equals the winding number of the boundary field about the origin.
+
+\thm{2}{Blow-up without a Morse index bound}
+Let $u_n$ be $C^1$ weak solutions of \eqref{eq:problem} with coefficients $K_n,h_n$ satisfying
+\[
+    K_n\to K<0\quad\text{in }C^1(\cl),\qquad
+    h_n\to h>0\quad\text{in }C^1(\bd).
+\]
+For the given sequence, let
+\[
+    S=\{p\in\cl:\ \exists\,x_n\in\cl,\ x_n\to p,\ u_n(x_n)\to+\infty\}.
+\]
+Then $S\subseteq\bd$ and $S=S_0\cup S_1$, where
+\[
+    S_0=\{p\in S:\ratio(p)=1\},\qquad
+    S_1=\{p\in S:\ratio(p)>1\}.
+\]
+If $S\ne\varnothing$, exactly one of the following alternatives holds.
+
+\begin{enumerate}
+\renewcommand{\labelenumi}{\textup{(\roman{enumi})}}
+\setlength{\itemsep}{3pt}
+\setlength{\topsep}{2pt}
+\item $S=S_0$ and $\displaystyle\int_{\D}e^{u_n}\,dx\longrightarrow+\infty$.
+\item $S=S_1=\{p\}$ for some $p\in\bd$, and
+\[
+  \sup_n\int_{\D}e^{u_n}\,dx<+\infty,\qquad
+  u_n\longrightarrow-\infty\quad\text{locally uniformly on }\cl\setminus\{p\}.
+\]
+\end{enumerate}
+In case \textup{(ii)}, the blow-up point $p$ satisfies
+\[
+    \partial_\tau\Phi(p)=0,\qquad \Phi|_{\bd}=h+\sqrt{h^2+K}\quad\text{near }p.
+\]
+\end{document}

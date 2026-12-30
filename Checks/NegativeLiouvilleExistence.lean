@@ -1,0 +1,1293 @@
+import «几何分析».Elliptic.Boundary.NegativeLiouville.Existence
+
+/-! 圆盘负曲率存在性分析的公开签名与公理核验。 -/
+
+-- Problem
+#check GeometricAnalysis.NegativeLiouville.continuousOn_circle_of_angle
+#print axioms GeometricAnalysis.NegativeLiouville.continuousOn_circle_of_angle
+#check GeometricAnalysis.NegativeLiouville.Solution.conth
+#print axioms GeometricAnalysis.NegativeLiouville.Solution.conth
+#check GeometricAnalysis.NegativeLiouville.Converges.conth
+#print axioms GeometricAnalysis.NegativeLiouville.Converges.conth
+
+-- Affine
+#check GeometricAnalysis.NegativeLiouville.affine_failure
+#print axioms GeometricAnalysis.NegativeLiouville.affine_failure
+
+-- AffineDegree
+#check GeometricAnalysis.NegativeLiouville.affine_degree_reduction
+#print axioms GeometricAnalysis.NegativeLiouville.affine_degree_reduction
+#check GeometricAnalysis.NegativeLiouville.boundaryWinding_star_comp
+#print axioms GeometricAnalysis.NegativeLiouville.boundaryWinding_star_comp
+#check GeometricAnalysis.NegativeLiouville.affine_exists_of_winding_homotopy
+#print axioms GeometricAnalysis.NegativeLiouville.affine_exists_of_winding_homotopy
+
+-- AffineDegreeJoin
+#check GeometricAnalysis.NegativeLiouville.exists_fixedPoint_of_winding_join
+#print axioms GeometricAnalysis.NegativeLiouville.exists_fixedPoint_of_winding_join
+#check GeometricAnalysis.NegativeLiouville.exists_fixedPoint_of_radius_winding
+#print axioms GeometricAnalysis.NegativeLiouville.exists_fixedPoint_of_radius_winding
+
+-- AffineDegreeProjection
+#check GeometricAnalysis.NegativeLiouville.projectedDisplacement
+#print axioms GeometricAnalysis.NegativeLiouville.projectedDisplacement
+#check GeometricAnalysis.NegativeLiouville.projectedDegree
+#print axioms GeometricAnalysis.NegativeLiouville.projectedDegree
+#check GeometricAnalysis.NegativeLiouville.fixedPoint_of_projected_degree
+#print axioms GeometricAnalysis.NegativeLiouville.fixedPoint_of_projected_degree
+#check GeometricAnalysis.NegativeLiouville.affineOperatorFamily
+#print axioms GeometricAnalysis.NegativeLiouville.affineOperatorFamily
+#check GeometricAnalysis.NegativeLiouville.affine_operator_approx
+#print axioms GeometricAnalysis.NegativeLiouville.affine_operator_approx
+#check GeometricAnalysis.NegativeLiouville.affine_projected_degree_reduction
+#print axioms GeometricAnalysis.NegativeLiouville.affine_projected_degree_reduction
+
+-- Base
+#check GeometricAnalysis.NegativeLiouville.baseFactor
+#print axioms GeometricAnalysis.NegativeLiouville.baseFactor
+#check GeometricAnalysis.NegativeLiouville.baseFactor_jet
+#print axioms GeometricAnalysis.NegativeLiouville.baseFactor_jet
+#check GeometricAnalysis.NegativeLiouville.baseFactor_pos
+#print axioms GeometricAnalysis.NegativeLiouville.baseFactor_pos
+#check GeometricAnalysis.NegativeLiouville.constant_solution
+#print axioms GeometricAnalysis.NegativeLiouville.constant_solution
+#check GeometricAnalysis.NegativeLiouville.constant_orbit
+#print axioms GeometricAnalysis.NegativeLiouville.constant_orbit
+
+-- BaseError
+#check GeometricAnalysis.NegativeLiouville.initialField
+#print axioms GeometricAnalysis.NegativeLiouville.initialField
+#check GeometricAnalysis.NegativeLiouville.kwField_initialField
+#print axioms GeometricAnalysis.NegativeLiouville.kwField_initialField
+#check GeometricAnalysis.NegativeLiouville.initialField_decompose
+#print axioms GeometricAnalysis.NegativeLiouville.initialField_decompose
+#check GeometricAnalysis.NegativeLiouville.initial_unscaled_error
+#print axioms GeometricAnalysis.NegativeLiouville.initial_unscaled_error
+#check GeometricAnalysis.NegativeLiouville.initial_integral_decompose
+#print axioms GeometricAnalysis.NegativeLiouville.initial_integral_decompose
+#check GeometricAnalysis.NegativeLiouville.initial_error
+#print axioms GeometricAnalysis.NegativeLiouville.initial_error
+
+-- BaseExtension
+#check GeometricAnalysis.NegativeLiouville.trace_extension_continuous
+#print axioms GeometricAnalysis.NegativeLiouville.trace_extension_continuous
+#check GeometricAnalysis.NegativeLiouville.trace_extension_zero
+#print axioms GeometricAnalysis.NegativeLiouville.trace_extension_zero
+#check GeometricAnalysis.NegativeLiouville.trace_extension_uniform
+#print axioms GeometricAnalysis.NegativeLiouville.trace_extension_uniform
+#check GeometricAnalysis.NegativeLiouville.trace_extension_winding
+#print axioms GeometricAnalysis.NegativeLiouville.trace_extension_winding
+
+-- BaseWeighted
+#check GeometricAnalysis.NegativeLiouville.base_weighted_flux
+#print axioms GeometricAnalysis.NegativeLiouville.base_weighted_flux
+#check GeometricAnalysis.NegativeLiouville.base_weighted
+#print axioms GeometricAnalysis.NegativeLiouville.base_weighted
+#check GeometricAnalysis.NegativeLiouville.base_area
+#print axioms GeometricAnalysis.NegativeLiouville.base_area
+
+-- CokernelLift
+#check GeometricAnalysis.NegativeLiouville.linearTrace
+#print axioms GeometricAnalysis.NegativeLiouville.linearTrace
+#check GeometricAnalysis.NegativeLiouville.linearTrace_test
+#print axioms GeometricAnalysis.NegativeLiouville.linearTrace_test
+#check GeometricAnalysis.NegativeLiouville.linearTrace_fderiv
+#print axioms GeometricAnalysis.NegativeLiouville.linearTrace_fderiv
+#check GeometricAnalysis.NegativeLiouville.linearTraceDisk
+#print axioms GeometricAnalysis.NegativeLiouville.linearTraceDisk
+#check GeometricAnalysis.NegativeLiouville.linearTraceDisk_apply
+#print axioms GeometricAnalysis.NegativeLiouville.linearTraceDisk_apply
+#check GeometricAnalysis.NegativeLiouville.tiltOperator
+#print axioms GeometricAnalysis.NegativeLiouville.tiltOperator
+#check GeometricAnalysis.NegativeLiouville.tiltOperator_zero
+#print axioms GeometricAnalysis.NegativeLiouville.tiltOperator_zero
+#check GeometricAnalysis.NegativeLiouville.tiltOperator_smooth
+#print axioms GeometricAnalysis.NegativeLiouville.tiltOperator_smooth
+#check GeometricAnalysis.NegativeLiouville.tiltLine
+#print axioms GeometricAnalysis.NegativeLiouville.tiltLine
+#check GeometricAnalysis.NegativeLiouville.tiltLine_apply
+#print axioms GeometricAnalysis.NegativeLiouville.tiltLine_apply
+#check GeometricAnalysis.NegativeLiouville.tiltData
+#print axioms GeometricAnalysis.NegativeLiouville.tiltData
+#check GeometricAnalysis.NegativeLiouville.tiltData_apply
+#print axioms GeometricAnalysis.NegativeLiouville.tiltData_apply
+#check GeometricAnalysis.NegativeLiouville.curvatureSource_tilt
+#print axioms GeometricAnalysis.NegativeLiouville.curvatureSource_tilt
+#check GeometricAnalysis.NegativeLiouville.tiltLift
+#print axioms GeometricAnalysis.NegativeLiouville.tiltLift
+#check GeometricAnalysis.NegativeLiouville.tiltOperator_affine
+#print axioms GeometricAnalysis.NegativeLiouville.tiltOperator_affine
+#check GeometricAnalysis.NegativeLiouville.tiltLift_source
+#print axioms GeometricAnalysis.NegativeLiouville.tiltLift_source
+#check GeometricAnalysis.NegativeLiouville.tiltOperator_boundary_derivative
+#print axioms GeometricAnalysis.NegativeLiouville.tiltOperator_boundary_derivative
+#check GeometricAnalysis.NegativeLiouville.tiltOperator_derivative
+#print axioms GeometricAnalysis.NegativeLiouville.tiltOperator_derivative
+#check GeometricAnalysis.NegativeLiouville.tiltOperator_scaled
+#print axioms GeometricAnalysis.NegativeLiouville.tiltOperator_scaled
+#check GeometricAnalysis.NegativeLiouville.tiltOperator_scaled_derivative
+#print axioms GeometricAnalysis.NegativeLiouville.tiltOperator_scaled_derivative
+
+-- CokernelMode
+#check GeometricAnalysis.NegativeLiouville.orbit_quadratic_laplacian
+#print axioms GeometricAnalysis.NegativeLiouville.orbit_quadratic_laplacian
+#check GeometricAnalysis.NegativeLiouville.kw_field_inner
+#print axioms GeometricAnalysis.NegativeLiouville.kw_field_inner
+#check GeometricAnalysis.NegativeLiouville.kw_invFactor_quadratic
+#print axioms GeometricAnalysis.NegativeLiouville.kw_invFactor_quadratic
+#check GeometricAnalysis.NegativeLiouville.kw_quadratic_jacobi_eq
+#print axioms GeometricAnalysis.NegativeLiouville.kw_quadratic_jacobi_eq
+#check GeometricAnalysis.NegativeLiouville.Solution.kw_jacobi
+#print axioms GeometricAnalysis.NegativeLiouville.Solution.kw_jacobi
+
+-- CokernelPair
+#check GeometricAnalysis.NegativeLiouville.kw_source_pair
+#print axioms GeometricAnalysis.NegativeLiouville.kw_source_pair
+#check GeometricAnalysis.NegativeLiouville.linearTrace_harmonic
+#print axioms GeometricAnalysis.NegativeLiouville.linearTrace_harmonic
+#check GeometricAnalysis.NegativeLiouville.linearTrace_moment
+#print axioms GeometricAnalysis.NegativeLiouville.linearTrace_moment
+#check GeometricAnalysis.NegativeLiouville.source_moment_split
+#print axioms GeometricAnalysis.NegativeLiouville.source_moment_split
+#check GeometricAnalysis.NegativeLiouville.cokernel_moment
+#print axioms GeometricAnalysis.NegativeLiouville.cokernel_moment
+
+-- CokernelSolve
+#check GeometricAnalysis.NegativeLiouville.tilt_compatibility
+#print axioms GeometricAnalysis.NegativeLiouville.tilt_compatibility
+
+-- CokernelTest
+#check GeometricAnalysis.NegativeLiouville.cokernel_dilate
+#print axioms GeometricAnalysis.NegativeLiouville.cokernel_dilate
+#check GeometricAnalysis.NegativeLiouville.Test.radial_cont
+#print axioms GeometricAnalysis.NegativeLiouville.Test.radial_cont
+#check GeometricAnalysis.NegativeLiouville.cokernel_dilated_test
+#print axioms GeometricAnalysis.NegativeLiouville.cokernel_dilated_test
+#check GeometricAnalysis.NegativeLiouville.cokernel_transpose
+#print axioms GeometricAnalysis.NegativeLiouville.cokernel_transpose
+#check GeometricAnalysis.NegativeLiouville.cokernel_pairing
+#print axioms GeometricAnalysis.NegativeLiouville.cokernel_pairing
+#check GeometricAnalysis.NegativeLiouville.cokernel_test
+#print axioms GeometricAnalysis.NegativeLiouville.cokernel_test
+
+-- Compact
+#check GeometricAnalysis.NegativeLiouville.restrictTest
+#print axioms GeometricAnalysis.NegativeLiouville.restrictTest
+#check GeometricAnalysis.NegativeLiouville.restrictTest_on
+#print axioms GeometricAnalysis.NegativeLiouville.restrictTest_on
+#check GeometricAnalysis.NegativeLiouville.affineOperator
+#print axioms GeometricAnalysis.NegativeLiouville.affineOperator
+#check GeometricAnalysis.NegativeLiouville.affine_solution
+#print axioms GeometricAnalysis.NegativeLiouville.affine_solution
+#check GeometricAnalysis.NegativeLiouville.affine_compact
+#print axioms GeometricAnalysis.NegativeLiouville.affine_compact
+
+-- Criterion
+#check GeometricAnalysis.NegativeLiouville.winding_degree_criterion
+#print axioms GeometricAnalysis.NegativeLiouville.winding_degree_criterion
+
+-- Critical
+#check GeometricAnalysis.NegativeLiouville.kw_path_critical
+#print axioms GeometricAnalysis.NegativeLiouville.kw_path_critical
+#check GeometricAnalysis.NegativeLiouville.winding_path_upper
+#print axioms GeometricAnalysis.NegativeLiouville.winding_path_upper
+
+-- Direction
+#check GeometricAnalysis.NegativeLiouville.winding_axes
+#print axioms GeometricAnalysis.NegativeLiouville.winding_axes
+
+-- Equation
+#check GeometricAnalysis.NegativeLiouville.solution_of_classical
+#print axioms GeometricAnalysis.NegativeLiouville.solution_of_classical
+#check GeometricAnalysis.NegativeLiouville.solution_of_factor
+#print axioms GeometricAnalysis.NegativeLiouville.solution_of_factor
+
+-- ExpControl
+#check GeometricAnalysis.NegativeLiouville.exp_dist_upper
+#print axioms GeometricAnalysis.NegativeLiouville.exp_dist_upper
+#check GeometricAnalysis.NegativeLiouville.exp_uniform_upper
+#print axioms GeometricAnalysis.NegativeLiouville.exp_uniform_upper
+#check GeometricAnalysis.NegativeLiouville.PeakLimit.exp_uniform
+#print axioms GeometricAnalysis.NegativeLiouville.PeakLimit.exp_uniform
+
+-- FixedRegular
+#check GeometricAnalysis.NegativeLiouville.fixed_regular_of_modulus
+#print axioms GeometricAnalysis.NegativeLiouville.fixed_regular_of_modulus
+#check GeometricAnalysis.NegativeLiouville.fixed_boundary_modulus
+#print axioms GeometricAnalysis.NegativeLiouville.fixed_boundary_modulus
+#check GeometricAnalysis.NegativeLiouville.fixed_regular
+#print axioms GeometricAnalysis.NegativeLiouville.fixed_regular
+
+-- FixedRegularExtension
+#check GeometricAnalysis.NegativeLiouville.fixed_extension_chart
+#print axioms GeometricAnalysis.NegativeLiouville.fixed_extension_chart
+#check GeometricAnalysis.NegativeLiouville.fixed_extension_global
+#print axioms GeometricAnalysis.NegativeLiouville.fixed_extension_global
+#check GeometricAnalysis.NegativeLiouville.fixed_extension
+#print axioms GeometricAnalysis.NegativeLiouville.fixed_extension
+
+-- FixedRegularInverse
+#check GeometricAnalysis.NegativeLiouville.disk_transpose_const
+#print axioms GeometricAnalysis.NegativeLiouville.disk_transpose_const
+#check GeometricAnalysis.NegativeLiouville.disk_representation
+#print axioms GeometricAnalysis.NegativeLiouville.disk_representation
+#check GeometricAnalysis.NegativeLiouville.fixed_of_solution
+#print axioms GeometricAnalysis.NegativeLiouville.fixed_of_solution
+#check GeometricAnalysis.NegativeLiouville.fixed_iff_solution
+#print axioms GeometricAnalysis.NegativeLiouville.fixed_iff_solution
+#check GeometricAnalysis.NegativeLiouville.disk_representative
+#print axioms GeometricAnalysis.NegativeLiouville.disk_representative
+#check GeometricAnalysis.NegativeLiouville.Solution.classical
+#print axioms GeometricAnalysis.NegativeLiouville.Solution.classical
+#check GeometricAnalysis.NegativeLiouville.exists_fixed_iff_classical
+#print axioms GeometricAnalysis.NegativeLiouville.exists_fixed_iff_classical
+
+-- FixedRegularNormal
+#check GeometricAnalysis.NegativeLiouville.fixed_interior
+#print axioms GeometricAnalysis.NegativeLiouville.fixed_interior
+#check GeometricAnalysis.NegativeLiouville.fixed_normal
+#print axioms GeometricAnalysis.NegativeLiouville.fixed_normal
+
+-- FixedSolution
+#check GeometricAnalysis.NegativeLiouville.solution_of_fixed
+#print axioms GeometricAnalysis.NegativeLiouville.solution_of_fixed
+
+-- GeneralCompact
+#check GeometricAnalysis.NegativeLiouville.generalOperator
+#print axioms GeometricAnalysis.NegativeLiouville.generalOperator
+#check GeometricAnalysis.NegativeLiouville.general_solution
+#print axioms GeometricAnalysis.NegativeLiouville.general_solution
+#check GeometricAnalysis.NegativeLiouville.general_compact
+#print axioms GeometricAnalysis.NegativeLiouville.general_compact
+#check GeometricAnalysis.NegativeLiouville.fixed_graph_gap
+#print axioms GeometricAnalysis.NegativeLiouville.fixed_graph_gap
+#check GeometricAnalysis.NegativeLiouville.general_graph_and_gap
+#print axioms GeometricAnalysis.NegativeLiouville.general_graph_and_gap
+
+-- GeneralDegree
+#check GeometricAnalysis.NegativeLiouville.generalOperatorFamily
+#print axioms GeometricAnalysis.NegativeLiouville.generalOperatorFamily
+#check GeometricAnalysis.NegativeLiouville.general_operator_approx
+#print axioms GeometricAnalysis.NegativeLiouville.general_operator_approx
+#check GeometricAnalysis.NegativeLiouville.general_solution_at_one
+#print axioms GeometricAnalysis.NegativeLiouville.general_solution_at_one
+#check GeometricAnalysis.NegativeLiouville.general_projected_degree_reduction
+#print axioms GeometricAnalysis.NegativeLiouville.general_projected_degree_reduction
+#check GeometricAnalysis.NegativeLiouville.gradient_loop_extension
+#print axioms GeometricAnalysis.NegativeLiouville.gradient_loop_extension
+#check GeometricAnalysis.NegativeLiouville.general_winding_reduction
+#print axioms GeometricAnalysis.NegativeLiouville.general_winding_reduction
+
+-- GeneralUpper
+#check GeometricAnalysis.NegativeLiouville.general_failure
+#print axioms GeometricAnalysis.NegativeLiouville.general_failure
+#check GeometricAnalysis.NegativeLiouville.general_upper
+#print axioms GeometricAnalysis.NegativeLiouville.general_upper
+#check GeometricAnalysis.NegativeLiouville.exists_general_upper
+#print axioms GeometricAnalysis.NegativeLiouville.exists_general_upper
+
+-- Green
+#check GeometricAnalysis.NegativeLiouville.test_green
+#print axioms GeometricAnalysis.NegativeLiouville.test_green
+#check GeometricAnalysis.NegativeLiouville.green_of_representation
+#print axioms GeometricAnalysis.NegativeLiouville.green_of_representation
+
+-- HarmonicExtension
+#check GeometricAnalysis.NegativeLiouville.harmonic_extension_global
+#print axioms GeometricAnalysis.NegativeLiouville.harmonic_extension_global
+#check GeometricAnalysis.NegativeLiouville.harmonic_extension
+#print axioms GeometricAnalysis.NegativeLiouville.harmonic_extension
+#check GeometricAnalysis.NegativeLiouville.harmonic_extension_unique
+#print axioms GeometricAnalysis.NegativeLiouville.harmonic_extension_unique
+
+-- HarmonicExtensionSeries
+#check GeometricAnalysis.NegativeLiouville.trace_deriv_periodic
+#print axioms GeometricAnalysis.NegativeLiouville.trace_deriv_periodic
+#check GeometricAnalysis.NegativeLiouville.positive_series_deriv
+#print axioms GeometricAnalysis.NegativeLiouville.positive_series_deriv
+#check GeometricAnalysis.NegativeLiouville.positive_series_fderiv
+#print axioms GeometricAnalysis.NegativeLiouville.positive_series_fderiv
+#check GeometricAnalysis.NegativeLiouville.positive_series_smooth
+#print axioms GeometricAnalysis.NegativeLiouville.positive_series_smooth
+
+-- HarmonicExtensionTrace
+#check GeometricAnalysis.NegativeLiouville.trace_frequency_neg
+#print axioms GeometricAnalysis.NegativeLiouville.trace_frequency_neg
+#check GeometricAnalysis.NegativeLiouville.trace_coeff_neg
+#print axioms GeometricAnalysis.NegativeLiouville.trace_coeff_neg
+#check GeometricAnalysis.NegativeLiouville.positive_series_trace
+#print axioms GeometricAnalysis.NegativeLiouville.positive_series_trace
+
+-- HarmonicExtensionWinding
+#check GeometricAnalysis.NegativeLiouville.harmonic_extension_gradient
+#print axioms GeometricAnalysis.NegativeLiouville.harmonic_extension_gradient
+#check GeometricAnalysis.NegativeLiouville.harmonic_extension_winding
+#print axioms GeometricAnalysis.NegativeLiouville.harmonic_extension_winding
+
+-- InitialArea
+#check GeometricAnalysis.NegativeLiouville.initialArea
+#print axioms GeometricAnalysis.NegativeLiouville.initialArea
+#check GeometricAnalysis.NegativeLiouville.initialArea_cont
+#print axioms GeometricAnalysis.NegativeLiouville.initialArea_cont
+#check GeometricAnalysis.NegativeLiouville.initialArea_const
+#print axioms GeometricAnalysis.NegativeLiouville.initialArea_const
+#check GeometricAnalysis.NegativeLiouville.initialArea_limit
+#print axioms GeometricAnalysis.NegativeLiouville.initialArea_limit
+
+-- InitialBalance
+#check GeometricAnalysis.NegativeLiouville.initialResidual
+#print axioms GeometricAnalysis.NegativeLiouville.initialResidual
+#check GeometricAnalysis.NegativeLiouville.initialResidual_combine
+#print axioms GeometricAnalysis.NegativeLiouville.initialResidual_combine
+#check GeometricAnalysis.NegativeLiouville.initialResidual_eq
+#print axioms GeometricAnalysis.NegativeLiouville.initialResidual_eq
+#check GeometricAnalysis.NegativeLiouville.winding_initial_balance
+#print axioms GeometricAnalysis.NegativeLiouville.winding_initial_balance
+
+-- InitialIntegral
+#check GeometricAnalysis.NegativeLiouville.continuous_disk_integral
+#print axioms GeometricAnalysis.NegativeLiouville.continuous_disk_integral
+#check GeometricAnalysis.NegativeLiouville.continuous_orbit_integral
+#print axioms GeometricAnalysis.NegativeLiouville.continuous_orbit_integral
+#check GeometricAnalysis.NegativeLiouville.initialDensity
+#print axioms GeometricAnalysis.NegativeLiouville.initialDensity
+#check GeometricAnalysis.NegativeLiouville.initial_parameters
+#print axioms GeometricAnalysis.NegativeLiouville.initial_parameters
+
+-- InitialSolution
+#check GeometricAnalysis.NegativeLiouville.orbitProfile
+#print axioms GeometricAnalysis.NegativeLiouville.orbitProfile
+#check GeometricAnalysis.NegativeLiouville.initial_solution
+#print axioms GeometricAnalysis.NegativeLiouville.initial_solution
+#check GeometricAnalysis.NegativeLiouville.initialField_span
+#print axioms GeometricAnalysis.NegativeLiouville.initialField_span
+#check GeometricAnalysis.NegativeLiouville.kwField_combine
+#print axioms GeometricAnalysis.NegativeLiouville.kwField_combine
+
+-- InitialVector
+#check GeometricAnalysis.NegativeLiouville.initialComponent
+#print axioms GeometricAnalysis.NegativeLiouville.initialComponent
+#check GeometricAnalysis.NegativeLiouville.initialVector
+#print axioms GeometricAnalysis.NegativeLiouville.initialVector
+#check GeometricAnalysis.NegativeLiouville.initialVector_cont
+#print axioms GeometricAnalysis.NegativeLiouville.initialVector_cont
+#check GeometricAnalysis.NegativeLiouville.initialVector_trace
+#print axioms GeometricAnalysis.NegativeLiouville.initialVector_trace
+#check GeometricAnalysis.NegativeLiouville.initialVector_winding
+#print axioms GeometricAnalysis.NegativeLiouville.initialVector_winding
+
+-- KWAreaError
+#check GeometricAnalysis.NegativeLiouville.kw_rotate_area
+#print axioms GeometricAnalysis.NegativeLiouville.kw_rotate_area
+#check GeometricAnalysis.NegativeLiouville.kw_area_integrable
+#print axioms GeometricAnalysis.NegativeLiouville.kw_area_integrable
+#check GeometricAnalysis.NegativeLiouville.kw_area_field
+#print axioms GeometricAnalysis.NegativeLiouville.kw_area_field
+#check GeometricAnalysis.NegativeLiouville.kw_area_field_bound
+#print axioms GeometricAnalysis.NegativeLiouville.kw_area_field_bound
+#check GeometricAnalysis.NegativeLiouville.kw_moving_value
+#print axioms GeometricAnalysis.NegativeLiouville.kw_moving_value
+#check GeometricAnalysis.NegativeLiouville.kw_uniform_bound
+#print axioms GeometricAnalysis.NegativeLiouville.kw_uniform_bound
+#check GeometricAnalysis.NegativeLiouville.kw_area_error_of_rotated
+#print axioms GeometricAnalysis.NegativeLiouville.kw_area_error_of_rotated
+#check GeometricAnalysis.NegativeLiouville.kw_area_mob_tendsto
+#print axioms GeometricAnalysis.NegativeLiouville.kw_area_mob_tendsto
+#check GeometricAnalysis.NegativeLiouville.kw_area_error
+#print axioms GeometricAnalysis.NegativeLiouville.kw_area_error
+
+-- KWAreaTransfer
+#check GeometricAnalysis.NegativeLiouville.kw_area_transfer_eq
+#print axioms GeometricAnalysis.NegativeLiouville.kw_area_transfer_eq
+#check GeometricAnalysis.NegativeLiouville.kw_area_transfer
+#print axioms GeometricAnalysis.NegativeLiouville.kw_area_transfer
+
+-- KWFlow
+#check GeometricAnalysis.NegativeLiouville.kwField
+#print axioms GeometricAnalysis.NegativeLiouville.kwField
+#check GeometricAnalysis.NegativeLiouville.kwRate
+#print axioms GeometricAnalysis.NegativeLiouville.kwRate
+#check GeometricAnalysis.NegativeLiouville.kw_small
+#print axioms GeometricAnalysis.NegativeLiouville.kw_small
+#check GeometricAnalysis.NegativeLiouville.kw_mob_deriv
+#print axioms GeometricAnalysis.NegativeLiouville.kw_mob_deriv
+#check GeometricAnalysis.NegativeLiouville.kw_jac_deriv
+#print axioms GeometricAnalysis.NegativeLiouville.kw_jac_deriv
+#check GeometricAnalysis.NegativeLiouville.kw_joint
+#print axioms GeometricAnalysis.NegativeLiouville.kw_joint
+#check GeometricAnalysis.NegativeLiouville.kw_integral_deriv
+#print axioms GeometricAnalysis.NegativeLiouville.kw_integral_deriv
+
+-- CoefficientExtension
+#check GeometricAnalysis.NegativeLiouville.extend_circle_c1
+#print axioms GeometricAnalysis.NegativeLiouville.extend_circle_c1
+#check GeometricAnalysis.NegativeLiouville.extend_disk_smooth
+#print axioms GeometricAnalysis.NegativeLiouville.extend_disk_smooth
+#check GeometricAnalysis.NegativeLiouville.Solution.withK
+#print axioms GeometricAnalysis.NegativeLiouville.Solution.withK
+#check GeometricAnalysis.NegativeLiouville.Converges.withK
+#print axioms GeometricAnalysis.NegativeLiouville.Converges.withK
+
+-- KWGeneral
+#check GeometricAnalysis.NegativeLiouville.PeakLimit.kw_quantization
+#print axioms GeometricAnalysis.NegativeLiouville.PeakLimit.kw_quantization
+#check GeometricAnalysis.NegativeLiouville.PeakLimit.kw_moment
+#print axioms GeometricAnalysis.NegativeLiouville.PeakLimit.kw_moment
+#check GeometricAnalysis.NegativeLiouville.kw_general_tangent_of_extensions
+#print axioms GeometricAnalysis.NegativeLiouville.kw_general_tangent_of_extensions
+#check GeometricAnalysis.NegativeLiouville.kw_general_tangent
+#print axioms GeometricAnalysis.NegativeLiouville.kw_general_tangent
+#check GeometricAnalysis.NegativeLiouville.blowup_dichotomy
+#print axioms GeometricAnalysis.NegativeLiouville.blowup_dichotomy
+
+-- KWGeneralCoef
+#check GeometricAnalysis.NegativeLiouville.Solution.kw_general
+#print axioms GeometricAnalysis.NegativeLiouville.Solution.kw_general
+#check GeometricAnalysis.NegativeLiouville.Converges.kw_K
+#print axioms GeometricAnalysis.NegativeLiouville.Converges.kw_K
+#check GeometricAnalysis.NegativeLiouville.kw_trace_deriv
+#print axioms GeometricAnalysis.NegativeLiouville.kw_trace_deriv
+#check GeometricAnalysis.NegativeLiouville.Converges.kw_h
+#print axioms GeometricAnalysis.NegativeLiouville.Converges.kw_h
+
+-- KWGeneralLimit
+#check GeometricAnalysis.NegativeLiouville.PeakLimit.kw_integral
+#print axioms GeometricAnalysis.NegativeLiouville.PeakLimit.kw_integral
+#check GeometricAnalysis.NegativeLiouville.PeakLimit.kw_area
+#print axioms GeometricAnalysis.NegativeLiouville.PeakLimit.kw_area
+#check GeometricAnalysis.NegativeLiouville.PeakLimit.kw_length
+#print axioms GeometricAnalysis.NegativeLiouville.PeakLimit.kw_length
+
+-- KWGeneralMass
+#check GeometricAnalysis.NegativeLiouville.kwPotential
+#print axioms GeometricAnalysis.NegativeLiouville.kwPotential
+#check GeometricAnalysis.NegativeLiouville.kw_potential_laplacian
+#print axioms GeometricAnalysis.NegativeLiouville.kw_potential_laplacian
+#check GeometricAnalysis.NegativeLiouville.Developing.kw_normal
+#print axioms GeometricAnalysis.NegativeLiouville.Developing.kw_normal
+#check GeometricAnalysis.NegativeLiouville.Developing.kw_area_ratio
+#print axioms GeometricAnalysis.NegativeLiouville.Developing.kw_area_ratio
+
+-- KWGeneralPath
+#check GeometricAnalysis.NegativeLiouville.kw_path_derivatives
+#print axioms GeometricAnalysis.NegativeLiouville.kw_path_derivatives
+#check GeometricAnalysis.NegativeLiouville.Solution.kw_path
+#print axioms GeometricAnalysis.NegativeLiouville.Solution.kw_path
+#check GeometricAnalysis.NegativeLiouville.kw_path_relation
+#print axioms GeometricAnalysis.NegativeLiouville.kw_path_relation
+#check GeometricAnalysis.NegativeLiouville.kw_path_affine_relation
+#print axioms GeometricAnalysis.NegativeLiouville.kw_path_affine_relation
+#check GeometricAnalysis.NegativeLiouville.kw_path_tangent
+#print axioms GeometricAnalysis.NegativeLiouville.kw_path_tangent
+
+-- KWHarmonic
+#check GeometricAnalysis.NegativeLiouville.kwTang
+#print axioms GeometricAnalysis.NegativeLiouville.kwTang
+#check GeometricAnalysis.NegativeLiouville.kwDir
+#print axioms GeometricAnalysis.NegativeLiouville.kwDir
+#check GeometricAnalysis.NegativeLiouville.kw_harmonic_weight
+#print axioms GeometricAnalysis.NegativeLiouville.kw_harmonic_weight
+#check GeometricAnalysis.NegativeLiouville.kwDir_boundary
+#print axioms GeometricAnalysis.NegativeLiouville.kwDir_boundary
+#check GeometricAnalysis.NegativeLiouville.kwDir_radial
+#print axioms GeometricAnalysis.NegativeLiouville.kwDir_radial
+#check GeometricAnalysis.NegativeLiouville.kwTang_bound
+#print axioms GeometricAnalysis.NegativeLiouville.kwTang_bound
+#check GeometricAnalysis.NegativeLiouville.Solution.kw_affine
+#print axioms GeometricAnalysis.NegativeLiouville.Solution.kw_affine
+
+-- KWIdentity
+#check GeometricAnalysis.NegativeLiouville.kw_deriv_cont
+#print axioms GeometricAnalysis.NegativeLiouville.kw_deriv_cont
+#check GeometricAnalysis.NegativeLiouville.kw_density
+#print axioms GeometricAnalysis.NegativeLiouville.kw_density
+#check GeometricAnalysis.NegativeLiouville.kw_line
+#print axioms GeometricAnalysis.NegativeLiouville.kw_line
+#check GeometricAnalysis.NegativeLiouville.Solution.kazdan_warner
+#print axioms GeometricAnalysis.NegativeLiouville.Solution.kazdan_warner
+#check GeometricAnalysis.NegativeLiouville.Solution.kw_constant
+#print axioms GeometricAnalysis.NegativeLiouville.Solution.kw_constant
+
+-- KWKernel
+#check GeometricAnalysis.NegativeLiouville.kw_radius
+#print axioms GeometricAnalysis.NegativeLiouville.kw_radius
+#check GeometricAnalysis.NegativeLiouville.kw_radius_bound
+#print axioms GeometricAnalysis.NegativeLiouville.kw_radius_bound
+#check GeometricAnalysis.NegativeLiouville.kw_chord
+#print axioms GeometricAnalysis.NegativeLiouville.kw_chord
+#check GeometricAnalysis.NegativeLiouville.kw_tangent_error
+#print axioms GeometricAnalysis.NegativeLiouville.kw_tangent_error
+#check GeometricAnalysis.NegativeLiouville.kw_tangent_sq
+#print axioms GeometricAnalysis.NegativeLiouville.kw_tangent_sq
+#check GeometricAnalysis.NegativeLiouville.kw_normal_sq
+#print axioms GeometricAnalysis.NegativeLiouville.kw_normal_sq
+#check GeometricAnalysis.NegativeLiouville.kw_weighted_sq
+#print axioms GeometricAnalysis.NegativeLiouville.kw_weighted_sq
+#check GeometricAnalysis.NegativeLiouville.kw_profile_sq
+#print axioms GeometricAnalysis.NegativeLiouville.kw_profile_sq
+
+-- KWPeak
+#check GeometricAnalysis.NegativeLiouville.kw_peak_tangential
+#print axioms GeometricAnalysis.NegativeLiouville.kw_peak_tangential
+#check GeometricAnalysis.NegativeLiouville.kw_peak_normal
+#print axioms GeometricAnalysis.NegativeLiouville.kw_peak_normal
+#check GeometricAnalysis.NegativeLiouville.kw_grad_zero
+#print axioms GeometricAnalysis.NegativeLiouville.kw_grad_zero
+#check GeometricAnalysis.NegativeLiouville.kw_peak_critical
+#print axioms GeometricAnalysis.NegativeLiouville.kw_peak_critical
+
+-- KWTangent
+#check GeometricAnalysis.NegativeLiouville.Solution.kw_length_lower
+#print axioms GeometricAnalysis.NegativeLiouville.Solution.kw_length_lower
+#check GeometricAnalysis.NegativeLiouville.kw_boundary_moment
+#print axioms GeometricAnalysis.NegativeLiouville.kw_boundary_moment
+#check GeometricAnalysis.NegativeLiouville.kw_tangent
+#print axioms GeometricAnalysis.NegativeLiouville.kw_tangent
+
+-- KWVariation
+#check GeometricAnalysis.NegativeLiouville.kw_area
+#print axioms GeometricAnalysis.NegativeLiouville.kw_area
+#check GeometricAnalysis.NegativeLiouville.kw_arc
+#print axioms GeometricAnalysis.NegativeLiouville.kw_arc
+#check GeometricAnalysis.NegativeLiouville.kw_linear_flux
+#print axioms GeometricAnalysis.NegativeLiouville.kw_linear_flux
+#check GeometricAnalysis.NegativeLiouville.kw_pairing_le
+#print axioms GeometricAnalysis.NegativeLiouville.kw_pairing_le
+#check GeometricAnalysis.NegativeLiouville.Solution.kw_stationary
+#print axioms GeometricAnalysis.NegativeLiouville.Solution.kw_stationary
+
+-- KWWeighted
+#check GeometricAnalysis.NegativeLiouville.kw_weight_green
+#print axioms GeometricAnalysis.NegativeLiouville.kw_weight_green
+#check GeometricAnalysis.NegativeLiouville.Developing.kw_weighted_ratio
+#print axioms GeometricAnalysis.NegativeLiouville.Developing.kw_weighted_ratio
+#check GeometricAnalysis.NegativeLiouville.kw_weight_harmonic
+#print axioms GeometricAnalysis.NegativeLiouville.kw_weight_harmonic
+#check GeometricAnalysis.NegativeLiouville.PeakLimit.kw_weighted_ratio
+#print axioms GeometricAnalysis.NegativeLiouville.PeakLimit.kw_weighted_ratio
+#check GeometricAnalysis.NegativeLiouville.PeakLimit.kw_weighted_field
+#print axioms GeometricAnalysis.NegativeLiouville.PeakLimit.kw_weighted_field
+
+-- KWWeightedField
+#check GeometricAnalysis.NegativeLiouville.kw_field_tangent
+#print axioms GeometricAnalysis.NegativeLiouville.kw_field_tangent
+#check GeometricAnalysis.NegativeLiouville.kw_mob_im
+#print axioms GeometricAnalysis.NegativeLiouville.kw_mob_im
+#check GeometricAnalysis.NegativeLiouville.kw_normal_formula
+#print axioms GeometricAnalysis.NegativeLiouville.kw_normal_formula
+#check GeometricAnalysis.NegativeLiouville.kw_normal_bound
+#print axioms GeometricAnalysis.NegativeLiouville.kw_normal_bound
+#check GeometricAnalysis.NegativeLiouville.kw_mob_den
+#print axioms GeometricAnalysis.NegativeLiouville.kw_mob_den
+#check GeometricAnalysis.NegativeLiouville.kw_normal_mob_tendsto
+#print axioms GeometricAnalysis.NegativeLiouville.kw_normal_mob_tendsto
+#check GeometricAnalysis.NegativeLiouville.kw_normal_tendsto
+#print axioms GeometricAnalysis.NegativeLiouville.kw_normal_tendsto
+#check GeometricAnalysis.NegativeLiouville.kw_normal_apply_tendsto
+#print axioms GeometricAnalysis.NegativeLiouville.kw_normal_apply_tendsto
+
+-- KWWeightedMean
+#check GeometricAnalysis.NegativeLiouville.kw_harmonic_mean
+#print axioms GeometricAnalysis.NegativeLiouville.kw_harmonic_mean
+#check GeometricAnalysis.NegativeLiouville.kw_normal_mean
+#print axioms GeometricAnalysis.NegativeLiouville.kw_normal_mean
+
+-- KWWeightedPull
+#check GeometricAnalysis.NegativeLiouville.Solution.kw_path_pull
+#print axioms GeometricAnalysis.NegativeLiouville.Solution.kw_path_pull
+
+-- LinearOperator
+#check GeometricAnalysis.NegativeLiouville.curvature_exp_apply
+#print axioms GeometricAnalysis.NegativeLiouville.curvature_exp_apply
+#check GeometricAnalysis.NegativeLiouville.curvatureAreaSource_derivative
+#print axioms GeometricAnalysis.NegativeLiouville.curvatureAreaSource_derivative
+#check GeometricAnalysis.NegativeLiouville.curvatureLineSource_derivative
+#print axioms GeometricAnalysis.NegativeLiouville.curvatureLineSource_derivative
+#check GeometricAnalysis.NegativeLiouville.curvatureSource_strictDerivative
+#print axioms GeometricAnalysis.NegativeLiouville.curvatureSource_strictDerivative
+#check GeometricAnalysis.NegativeLiouville.curvatureOperator_strictDerivative
+#print axioms GeometricAnalysis.NegativeLiouville.curvatureOperator_strictDerivative
+#check GeometricAnalysis.NegativeLiouville.curvatureOperator_derivative
+#print axioms GeometricAnalysis.NegativeLiouville.curvatureOperator_derivative
+#check GeometricAnalysis.NegativeLiouville.curvatureOperator_contDiff
+#print axioms GeometricAnalysis.NegativeLiouville.curvatureOperator_contDiff
+#check GeometricAnalysis.NegativeLiouville.curvatureOperator_smooth
+#print axioms GeometricAnalysis.NegativeLiouville.curvatureOperator_smooth
+
+-- LinearOperatorJoint
+#check GeometricAnalysis.NegativeLiouville.curvatureSource_joint_smooth
+#print axioms GeometricAnalysis.NegativeLiouville.curvatureSource_joint_smooth
+#check GeometricAnalysis.NegativeLiouville.curvatureOperator_joint_smooth
+#print axioms GeometricAnalysis.NegativeLiouville.curvatureOperator_joint_smooth
+#check GeometricAnalysis.NegativeLiouville.diskPath_contDiff
+#print axioms GeometricAnalysis.NegativeLiouville.diskPath_contDiff
+#check GeometricAnalysis.NegativeLiouville.curvatureOperator_diskPath_smooth
+#print axioms GeometricAnalysis.NegativeLiouville.curvatureOperator_diskPath_smooth
+#check GeometricAnalysis.NegativeLiouville.curvatureOperator_diskPath_initial
+#print axioms GeometricAnalysis.NegativeLiouville.curvatureOperator_diskPath_initial
+#check GeometricAnalysis.NegativeLiouville.curvatureOperator_diskPath_variation
+#print axioms GeometricAnalysis.NegativeLiouville.curvatureOperator_diskPath_variation
+
+-- LinearRegular
+#check GeometricAnalysis.NegativeLiouville.linear_boundary_modulus
+#print axioms GeometricAnalysis.NegativeLiouville.linear_boundary_modulus
+#check GeometricAnalysis.NegativeLiouville.linear_interior
+#print axioms GeometricAnalysis.NegativeLiouville.linear_interior
+#check GeometricAnalysis.NegativeLiouville.linear_regular
+#print axioms GeometricAnalysis.NegativeLiouville.linear_regular
+
+-- LinearSlice
+#check GeometricAnalysis.NegativeLiouville.Solution.jacobi_quadratic
+#print axioms GeometricAnalysis.NegativeLiouville.Solution.jacobi_quadratic
+#check GeometricAnalysis.NegativeLiouville.Solution.jacobi_slice
+#print axioms GeometricAnalysis.NegativeLiouville.Solution.jacobi_slice
+
+-- Moment
+#check GeometricAnalysis.NegativeLiouville.integral_ds_average
+#print axioms GeometricAnalysis.NegativeLiouville.integral_ds_average
+#check GeometricAnalysis.NegativeLiouville.harmonic_weight
+#print axioms GeometricAnalysis.NegativeLiouville.harmonic_weight
+#check GeometricAnalysis.NegativeLiouville.orbitMoment
+#print axioms GeometricAnalysis.NegativeLiouville.orbitMoment
+#check GeometricAnalysis.NegativeLiouville.orbit_moment_solution
+#print axioms GeometricAnalysis.NegativeLiouville.orbit_moment_solution
+#check GeometricAnalysis.NegativeLiouville.gradient_orbitMoment
+#print axioms GeometricAnalysis.NegativeLiouville.gradient_orbitMoment
+#check GeometricAnalysis.NegativeLiouville.winding_constant_curvature
+#print axioms GeometricAnalysis.NegativeLiouville.winding_constant_curvature
+#check GeometricAnalysis.NegativeLiouville.orbit_stationary
+#print axioms GeometricAnalysis.NegativeLiouville.orbit_stationary
+
+-- Moving
+#check GeometricAnalysis.NegativeLiouville.moving_arc_four
+#print axioms GeometricAnalysis.NegativeLiouville.moving_arc_four
+#check GeometricAnalysis.NegativeLiouville.ds_vanishing_moving
+#print axioms GeometricAnalysis.NegativeLiouville.ds_vanishing_moving
+
+-- NormalCondition
+#check GeometricAnalysis.NegativeLiouville.PeakLimit.normal_condition
+#print axioms GeometricAnalysis.NegativeLiouville.PeakLimit.normal_condition
+
+-- NormalMean
+#check GeometricAnalysis.NegativeLiouville.scaledDir_limit
+#print axioms GeometricAnalysis.NegativeLiouville.scaledDir_limit
+#check GeometricAnalysis.NegativeLiouville.scaledDir_mean
+#print axioms GeometricAnalysis.NegativeLiouville.scaledDir_mean
+
+-- NormalPair
+#check GeometricAnalysis.NegativeLiouville.paired_normal
+#print axioms GeometricAnalysis.NegativeLiouville.paired_normal
+
+-- NormalTrace
+#check GeometricAnalysis.NegativeLiouville.scaledDir
+#print axioms GeometricAnalysis.NegativeLiouville.scaledDir
+#check GeometricAnalysis.NegativeLiouville.scaledDir_bound
+#print axioms GeometricAnalysis.NegativeLiouville.scaledDir_bound
+#check GeometricAnalysis.NegativeLiouville.scaledDir_error
+#print axioms GeometricAnalysis.NegativeLiouville.scaledDir_error
+
+-- Operator
+#check GeometricAnalysis.NegativeLiouville.diskSourceLp
+#print axioms GeometricAnalysis.NegativeLiouville.diskSourceLp
+#check GeometricAnalysis.NegativeLiouville.diskSourceLp_apply
+#print axioms GeometricAnalysis.NegativeLiouville.diskSourceLp_apply
+#check GeometricAnalysis.NegativeLiouville.curvatureAreaSource
+#print axioms GeometricAnalysis.NegativeLiouville.curvatureAreaSource
+#check GeometricAnalysis.NegativeLiouville.curvatureLineSource
+#print axioms GeometricAnalysis.NegativeLiouville.curvatureLineSource
+#check GeometricAnalysis.NegativeLiouville.curvatureSource
+#print axioms GeometricAnalysis.NegativeLiouville.curvatureSource
+#check GeometricAnalysis.NegativeLiouville.curvatureSource_apply
+#print axioms GeometricAnalysis.NegativeLiouville.curvatureSource_apply
+#check GeometricAnalysis.NegativeLiouville.curvatureOperator
+#print axioms GeometricAnalysis.NegativeLiouville.curvatureOperator
+#check GeometricAnalysis.NegativeLiouville.curvatureOperator_fixed_iff
+#print axioms GeometricAnalysis.NegativeLiouville.curvatureOperator_fixed_iff
+#check GeometricAnalysis.NegativeLiouville.curvatureOperator_transposition
+#print axioms GeometricAnalysis.NegativeLiouville.curvatureOperator_transposition
+#check GeometricAnalysis.NegativeLiouville.curvatureSource_total_iff
+#print axioms GeometricAnalysis.NegativeLiouville.curvatureSource_total_iff
+#check GeometricAnalysis.NegativeLiouville.curvatureOperator_balance
+#print axioms GeometricAnalysis.NegativeLiouville.curvatureOperator_balance
+#check GeometricAnalysis.NegativeLiouville.continuous_curvatureSource
+#print axioms GeometricAnalysis.NegativeLiouville.continuous_curvatureSource
+#check GeometricAnalysis.NegativeLiouville.continuous_curvatureOperator
+#print axioms GeometricAnalysis.NegativeLiouville.continuous_curvatureOperator
+#check GeometricAnalysis.NegativeLiouville.curvatureSource_bounded_of_upper
+#print axioms GeometricAnalysis.NegativeLiouville.curvatureSource_bounded_of_upper
+#check GeometricAnalysis.NegativeLiouville.curvatureSource_bounded
+#print axioms GeometricAnalysis.NegativeLiouville.curvatureSource_bounded
+#check GeometricAnalysis.NegativeLiouville.curvatureOperator_compact
+#print axioms GeometricAnalysis.NegativeLiouville.curvatureOperator_compact
+
+-- OperatorBound
+#check GeometricAnalysis.NegativeLiouville.curvatureOperator_boundary_lower
+#print axioms GeometricAnalysis.NegativeLiouville.curvatureOperator_boundary_lower
+#check GeometricAnalysis.NegativeLiouville.curvatureOperator_oscillation
+#print axioms GeometricAnalysis.NegativeLiouville.curvatureOperator_oscillation
+#check GeometricAnalysis.NegativeLiouville.curvatureOperator_norm_of_upper
+#print axioms GeometricAnalysis.NegativeLiouville.curvatureOperator_norm_of_upper
+
+-- OperatorPath
+#check GeometricAnalysis.NegativeLiouville.curvatureOperator_path
+#print axioms GeometricAnalysis.NegativeLiouville.curvatureOperator_path
+#check GeometricAnalysis.NegativeLiouville.diskPathH
+#print axioms GeometricAnalysis.NegativeLiouville.diskPathH
+#check GeometricAnalysis.NegativeLiouville.diskPathK
+#print axioms GeometricAnalysis.NegativeLiouville.diskPathK
+#check GeometricAnalysis.NegativeLiouville.diskPath_eqOn
+#print axioms GeometricAnalysis.NegativeLiouville.diskPath_eqOn
+#check GeometricAnalysis.NegativeLiouville.curvatureOperator_diskPath
+#print axioms GeometricAnalysis.NegativeLiouville.curvatureOperator_diskPath
+#check GeometricAnalysis.NegativeLiouville.curvatureOperator_constPath
+#print axioms GeometricAnalysis.NegativeLiouville.curvatureOperator_constPath
+#check GeometricAnalysis.NegativeLiouville.curvatureOperator_affinePath
+#print axioms GeometricAnalysis.NegativeLiouville.curvatureOperator_affinePath
+
+-- OrbitClassification
+#check GeometricAnalysis.NegativeLiouville.Solution.constant_classification
+#print axioms GeometricAnalysis.NegativeLiouville.Solution.constant_classification
+#check GeometricAnalysis.NegativeLiouville.initial_fixed_iff
+#print axioms GeometricAnalysis.NegativeLiouville.initial_fixed_iff
+#check GeometricAnalysis.NegativeLiouville.initialVector_zero_iff
+#print axioms GeometricAnalysis.NegativeLiouville.initialVector_zero_iff
+
+-- OrbitContinuation
+#check GeometricAnalysis.NegativeLiouville.orbit_continuation
+#print axioms GeometricAnalysis.NegativeLiouville.orbit_continuation
+
+-- OrbitDegree
+#check GeometricAnalysis.NegativeLiouville.initial_product_degree
+#print axioms GeometricAnalysis.NegativeLiouville.initial_product_degree
+#check GeometricAnalysis.NegativeLiouville.winding_localization
+#print axioms GeometricAnalysis.NegativeLiouville.winding_localization
+
+-- OrbitJacobi
+#check GeometricAnalysis.NegativeLiouville.orbit_jacobi_interior
+#print axioms GeometricAnalysis.NegativeLiouville.orbit_jacobi_interior
+#check GeometricAnalysis.NegativeLiouville.orbit_jacobi_normal
+#print axioms GeometricAnalysis.NegativeLiouville.orbit_jacobi_normal
+#check GeometricAnalysis.NegativeLiouville.orbit_jacobi_iff
+#print axioms GeometricAnalysis.NegativeLiouville.orbit_jacobi_iff
+#check GeometricAnalysis.NegativeLiouville.orbit_jacobi_mode
+#print axioms GeometricAnalysis.NegativeLiouville.orbit_jacobi_mode
+
+-- OrbitKernel
+#check GeometricAnalysis.NegativeLiouville.orbit_jacobi_kernel
+#print axioms GeometricAnalysis.NegativeLiouville.orbit_jacobi_kernel
+
+-- OrbitLinearQuadratic
+#check GeometricAnalysis.NegativeLiouville.quadratic_of_dz_dz
+#print axioms GeometricAnalysis.NegativeLiouville.quadratic_of_dz_dz
+#check GeometricAnalysis.NegativeLiouville.orbit_linear_quadratic
+#print axioms GeometricAnalysis.NegativeLiouville.orbit_linear_quadratic
+
+-- OrbitLinearStress
+#check GeometricAnalysis.NegativeLiouville.orbit_linear_mixed
+#print axioms GeometricAnalysis.NegativeLiouville.orbit_linear_mixed
+#check GeometricAnalysis.NegativeLiouville.baseFactor_dz_dz
+#print axioms GeometricAnalysis.NegativeLiouville.baseFactor_dz_dz
+#check GeometricAnalysis.NegativeLiouville.linear_stress_holomorphic
+#print axioms GeometricAnalysis.NegativeLiouville.linear_stress_holomorphic
+#check GeometricAnalysis.NegativeLiouville.orbit_linear_stress
+#print axioms GeometricAnalysis.NegativeLiouville.orbit_linear_stress
+
+-- OrbitLocalization
+#check GeometricAnalysis.NegativeLiouville.orbit_integral_continuous
+#print axioms GeometricAnalysis.NegativeLiouville.orbit_integral_continuous
+#check GeometricAnalysis.NegativeLiouville.pathResidual
+#print axioms GeometricAnalysis.NegativeLiouville.pathResidual
+#check GeometricAnalysis.NegativeLiouville.pathResidual_continuous
+#print axioms GeometricAnalysis.NegativeLiouville.pathResidual_continuous
+#check GeometricAnalysis.NegativeLiouville.pathResidual_eq
+#print axioms GeometricAnalysis.NegativeLiouville.pathResidual_eq
+#check GeometricAnalysis.NegativeLiouville.initial_cluster
+#print axioms GeometricAnalysis.NegativeLiouville.initial_cluster
+
+-- OrbitOscillation
+#check GeometricAnalysis.NegativeLiouville.orbit_circle_small
+#print axioms GeometricAnalysis.NegativeLiouville.orbit_circle_small
+#check GeometricAnalysis.NegativeLiouville.orbit_oscillation
+#print axioms GeometricAnalysis.NegativeLiouville.orbit_oscillation
+#check GeometricAnalysis.NegativeLiouville.orbit_harmonic_constant
+#print axioms GeometricAnalysis.NegativeLiouville.orbit_harmonic_constant
+
+-- OrbitParameter
+#check GeometricAnalysis.NegativeLiouville.orbit_quadratic_jet
+#print axioms GeometricAnalysis.NegativeLiouville.orbit_quadratic_jet
+#check GeometricAnalysis.NegativeLiouville.orbit_invFactor_normal
+#print axioms GeometricAnalysis.NegativeLiouville.orbit_invFactor_normal
+#check GeometricAnalysis.NegativeLiouville.orbit_quadratic_coefficients
+#print axioms GeometricAnalysis.NegativeLiouville.orbit_quadratic_coefficients
+#check GeometricAnalysis.NegativeLiouville.orbit_parameter
+#print axioms GeometricAnalysis.NegativeLiouville.orbit_parameter
+#check GeometricAnalysis.NegativeLiouville.orbit_of_quadratic
+#print axioms GeometricAnalysis.NegativeLiouville.orbit_of_quadratic
+
+-- OrbitQuadratic
+#check GeometricAnalysis.NegativeLiouville.stress_quadratic_expansion
+#print axioms GeometricAnalysis.NegativeLiouville.stress_quadratic_expansion
+#check GeometricAnalysis.NegativeLiouville.quadratic_of_stress
+#print axioms GeometricAnalysis.NegativeLiouville.quadratic_of_stress
+
+-- OrbitStress
+#check GeometricAnalysis.NegativeLiouville.Solution.orbit_stress
+#print axioms GeometricAnalysis.NegativeLiouville.Solution.orbit_stress
+#check GeometricAnalysis.NegativeLiouville.orbit_weighted_stress_im
+#print axioms GeometricAnalysis.NegativeLiouville.orbit_weighted_stress_im
+#check GeometricAnalysis.NegativeLiouville.orbit_stress_im
+#print axioms GeometricAnalysis.NegativeLiouville.orbit_stress_im
+
+-- OrbitTube
+#check GeometricAnalysis.NegativeLiouville.tubeOrbit_param
+#print axioms GeometricAnalysis.NegativeLiouville.tubeOrbit_param
+#check GeometricAnalysis.NegativeLiouville.tubeOrbitMap
+#print axioms GeometricAnalysis.NegativeLiouville.tubeOrbitMap
+#check GeometricAnalysis.NegativeLiouville.tubeOrbit
+#print axioms GeometricAnalysis.NegativeLiouville.tubeOrbit
+#check GeometricAnalysis.NegativeLiouville.continuousOn_tubeOrbit
+#print axioms GeometricAnalysis.NegativeLiouville.continuousOn_tubeOrbit
+#check GeometricAnalysis.NegativeLiouville.tubeOrbit_eq
+#print axioms GeometricAnalysis.NegativeLiouville.tubeOrbit_eq
+#check GeometricAnalysis.NegativeLiouville.tubeOrbit_reconstruct
+#print axioms GeometricAnalysis.NegativeLiouville.tubeOrbit_reconstruct
+#check GeometricAnalysis.NegativeLiouville.tubeOrbit_boundary
+#print axioms GeometricAnalysis.NegativeLiouville.tubeOrbit_boundary
+#check GeometricAnalysis.NegativeLiouville.exists_tubeOrbit_interior
+#print axioms GeometricAnalysis.NegativeLiouville.exists_tubeOrbit_interior
+#check GeometricAnalysis.NegativeLiouville.exists_orbit_tube
+#print axioms GeometricAnalysis.NegativeLiouville.exists_orbit_tube
+
+-- OrbitVanish
+#check GeometricAnalysis.NegativeLiouville.orbit_primitive_vanish
+#print axioms GeometricAnalysis.NegativeLiouville.orbit_primitive_vanish
+#check GeometricAnalysis.NegativeLiouville.orbit_primitive_angular
+#print axioms GeometricAnalysis.NegativeLiouville.orbit_primitive_angular
+#check GeometricAnalysis.NegativeLiouville.orbit_weighted_stress_zero
+#print axioms GeometricAnalysis.NegativeLiouville.orbit_weighted_stress_zero
+#check GeometricAnalysis.NegativeLiouville.orbit_stress_zero
+#print axioms GeometricAnalysis.NegativeLiouville.orbit_stress_zero
+
+-- Original
+#check GeometricAnalysis.NegativeLiouville.strip_classical
+#print axioms GeometricAnalysis.NegativeLiouville.strip_classical
+#check GeometricAnalysis.NegativeLiouville.unit_base_reduction
+#print axioms GeometricAnalysis.NegativeLiouville.unit_base_reduction
+
+-- PathBlend
+#check GeometricAnalysis.NegativeLiouville.pathH
+#print axioms GeometricAnalysis.NegativeLiouville.pathH
+#check GeometricAnalysis.NegativeLiouville.pathK
+#print axioms GeometricAnalysis.NegativeLiouville.pathK
+#check GeometricAnalysis.NegativeLiouville.pathCorrection
+#print axioms GeometricAnalysis.NegativeLiouville.pathCorrection
+#check GeometricAnalysis.NegativeLiouville.path_endpoints
+#print axioms GeometricAnalysis.NegativeLiouville.path_endpoints
+#check GeometricAnalysis.NegativeLiouville.Phi_bounds
+#print axioms GeometricAnalysis.NegativeLiouville.Phi_bounds
+#check GeometricAnalysis.NegativeLiouville.path_pos
+#print axioms GeometricAnalysis.NegativeLiouville.path_pos
+#check GeometricAnalysis.NegativeLiouville.path_quadratic
+#print axioms GeometricAnalysis.NegativeLiouville.path_quadratic
+#check GeometricAnalysis.NegativeLiouville.recover_upper_branch
+#print axioms GeometricAnalysis.NegativeLiouville.recover_upper_branch
+#check GeometricAnalysis.NegativeLiouville.path_branch
+#print axioms GeometricAnalysis.NegativeLiouville.path_branch
+#check GeometricAnalysis.NegativeLiouville.path_negative
+#print axioms GeometricAnalysis.NegativeLiouville.path_negative
+
+-- PathConvergence
+#check GeometricAnalysis.NegativeLiouville.path_uniform
+#print axioms GeometricAnalysis.NegativeLiouville.path_uniform
+#check GeometricAnalysis.NegativeLiouville.path_fderiv_continuous
+#print axioms GeometricAnalysis.NegativeLiouville.path_fderiv_continuous
+#check GeometricAnalysis.NegativeLiouville.smooth_slice
+#print axioms GeometricAnalysis.NegativeLiouville.smooth_slice
+#check GeometricAnalysis.NegativeLiouville.path_fderiv_convergence
+#print axioms GeometricAnalysis.NegativeLiouville.path_fderiv_convergence
+#check GeometricAnalysis.NegativeLiouville.path_trace_convergence
+#print axioms GeometricAnalysis.NegativeLiouville.path_trace_convergence
+#check GeometricAnalysis.NegativeLiouville.converges_of_joint
+#print axioms GeometricAnalysis.NegativeLiouville.converges_of_joint
+
+-- PathEndpoint
+#check GeometricAnalysis.NegativeLiouville.Solution.harmonic_zero
+#print axioms GeometricAnalysis.NegativeLiouville.Solution.harmonic_zero
+#check GeometricAnalysis.NegativeLiouville.subharmonic_area
+#print axioms GeometricAnalysis.NegativeLiouville.subharmonic_area
+#check GeometricAnalysis.NegativeLiouville.Solution.const_path_mass
+#print axioms GeometricAnalysis.NegativeLiouville.Solution.const_path_mass
+#check GeometricAnalysis.NegativeLiouville.zero_limit_mass
+#print axioms GeometricAnalysis.NegativeLiouville.zero_limit_mass
+
+-- PathFamily
+#check GeometricAnalysis.NegativeLiouville.pathH_smooth
+#print axioms GeometricAnalysis.NegativeLiouville.pathH_smooth
+#check GeometricAnalysis.NegativeLiouville.pathK_smooth
+#print axioms GeometricAnalysis.NegativeLiouville.pathK_smooth
+#check GeometricAnalysis.NegativeLiouville.pathH_harmonic
+#print axioms GeometricAnalysis.NegativeLiouville.pathH_harmonic
+#check GeometricAnalysis.NegativeLiouville.converges_path
+#print axioms GeometricAnalysis.NegativeLiouville.converges_path
+#check GeometricAnalysis.NegativeLiouville.converges_const_path
+#print axioms GeometricAnalysis.NegativeLiouville.converges_const_path
+#check GeometricAnalysis.NegativeLiouville.harmonic_extension_gt_one
+#print axioms GeometricAnalysis.NegativeLiouville.harmonic_extension_gt_one
+
+-- PathFlat
+#check GeometricAnalysis.NegativeLiouville.flat_development
+#print axioms GeometricAnalysis.NegativeLiouville.flat_development
+#check GeometricAnalysis.NegativeLiouville.disk_oscillation
+#print axioms GeometricAnalysis.NegativeLiouville.disk_oscillation
+#check GeometricAnalysis.NegativeLiouville.flat_div
+#print axioms GeometricAnalysis.NegativeLiouville.flat_div
+#check GeometricAnalysis.NegativeLiouville.flat_area
+#print axioms GeometricAnalysis.NegativeLiouville.flat_area
+#check GeometricAnalysis.NegativeLiouville.harmonic_area
+#print axioms GeometricAnalysis.NegativeLiouville.harmonic_area
+
+-- PathGlue
+#check GeometricAnalysis.NegativeLiouville.supercritical_neighborhood
+#print axioms GeometricAnalysis.NegativeLiouville.supercritical_neighborhood
+#check GeometricAnalysis.NegativeLiouville.exists_path_correction
+#print axioms GeometricAnalysis.NegativeLiouville.exists_path_correction
+#check GeometricAnalysis.NegativeLiouville.gradient_path
+#print axioms GeometricAnalysis.NegativeLiouville.gradient_path
+#check GeometricAnalysis.NegativeLiouville.exists_negative_path
+#print axioms GeometricAnalysis.NegativeLiouville.exists_negative_path
+
+-- PathLength
+#check GeometricAnalysis.NegativeLiouville.Solution.linear_area
+#print axioms GeometricAnalysis.NegativeLiouville.Solution.linear_area
+#check GeometricAnalysis.NegativeLiouville.Solution.const_path_length
+#print axioms GeometricAnalysis.NegativeLiouville.Solution.const_path_length
+
+-- PathMass
+#check GeometricAnalysis.NegativeLiouville.peak_of_divergent_volume
+#print axioms GeometricAnalysis.NegativeLiouville.peak_of_divergent_volume
+#check GeometricAnalysis.NegativeLiouville.Converges.supercritical_area
+#print axioms GeometricAnalysis.NegativeLiouville.Converges.supercritical_area
+#check GeometricAnalysis.NegativeLiouville.Converges.supercritical_masses
+#print axioms GeometricAnalysis.NegativeLiouville.Converges.supercritical_masses
+#check GeometricAnalysis.NegativeLiouville.compact_path_mass
+#print axioms GeometricAnalysis.NegativeLiouville.compact_path_mass
+#check GeometricAnalysis.NegativeLiouville.exists_bounded_winding_path
+#print axioms GeometricAnalysis.NegativeLiouville.exists_bounded_winding_path
+
+-- PathPhi
+#check GeometricAnalysis.NegativeLiouville.Phi
+#print axioms GeometricAnalysis.NegativeLiouville.Phi
+#check GeometricAnalysis.NegativeLiouville.smooth_Phi
+#print axioms GeometricAnalysis.NegativeLiouville.smooth_Phi
+#check GeometricAnalysis.NegativeLiouville.gradient_Phi
+#print axioms GeometricAnalysis.NegativeLiouville.gradient_Phi
+#check GeometricAnalysis.NegativeLiouville.gradient_Phi_of_const
+#print axioms GeometricAnalysis.NegativeLiouville.gradient_Phi_of_const
+
+-- PathWinding
+#check GeometricAnalysis.NegativeLiouville.path_winding
+#print axioms GeometricAnalysis.NegativeLiouville.path_winding
+#check GeometricAnalysis.NegativeLiouville.exists_winding_path
+#print axioms GeometricAnalysis.NegativeLiouville.exists_winding_path
+
+-- PeakBound
+#check GeometricAnalysis.NegativeLiouville.pulled_solution
+#print axioms GeometricAnalysis.NegativeLiouville.pulled_solution
+#check GeometricAnalysis.NegativeLiouville.cap_sup
+#print axioms GeometricAnalysis.NegativeLiouville.cap_sup
+#check GeometricAnalysis.NegativeLiouville.PeakLimit.pulled_upper
+#print axioms GeometricAnalysis.NegativeLiouville.PeakLimit.pulled_upper
+#check GeometricAnalysis.NegativeLiouville.BoundaryPeak.reflected_at
+#print axioms GeometricAnalysis.NegativeLiouville.BoundaryPeak.reflected_at
+#check GeometricAnalysis.NegativeLiouville.PeakLimit.at_missing
+#print axioms GeometricAnalysis.NegativeLiouville.PeakLimit.at_missing
+
+-- PeakHolder
+#check GeometricAnalysis.NegativeLiouville.solution_holder_of_upper
+#print axioms GeometricAnalysis.NegativeLiouville.solution_holder_of_upper
+#check GeometricAnalysis.NegativeLiouville.PeakLimit.pulled_holder
+#print axioms GeometricAnalysis.NegativeLiouville.PeakLimit.pulled_holder
+#check GeometricAnalysis.NegativeLiouville.holder_cauchy_disk
+#print axioms GeometricAnalysis.NegativeLiouville.holder_cauchy_disk
+#check GeometricAnalysis.NegativeLiouville.PeakLimit.full_uniform
+#print axioms GeometricAnalysis.NegativeLiouville.PeakLimit.full_uniform
+
+-- Ratio
+#check GeometricAnalysis.NegativeLiouville.inverse_density
+#print axioms GeometricAnalysis.NegativeLiouville.inverse_density
+#check GeometricAnalysis.NegativeLiouville.BoundaryPeak.back_limit
+#print axioms GeometricAnalysis.NegativeLiouville.BoundaryPeak.back_limit
+#check GeometricAnalysis.NegativeLiouville.PeakLimit.normalized_ratio
+#print axioms GeometricAnalysis.NegativeLiouville.PeakLimit.normalized_ratio
+
+-- SliceBound
+#check GeometricAnalysis.NegativeLiouville.compact_slice_bound
+#print axioms GeometricAnalysis.NegativeLiouville.compact_slice_bound
+#check GeometricAnalysis.NegativeLiouville.compact_slice_local
+#print axioms GeometricAnalysis.NegativeLiouville.compact_slice_local
+#check GeometricAnalysis.NegativeLiouville.sliceValue
+#print axioms GeometricAnalysis.NegativeLiouville.sliceValue
+#check GeometricAnalysis.NegativeLiouville.orbitSlice
+#print axioms GeometricAnalysis.NegativeLiouville.orbitSlice
+#check GeometricAnalysis.NegativeLiouville.sliceValue_derivative
+#print axioms GeometricAnalysis.NegativeLiouville.sliceValue_derivative
+#check GeometricAnalysis.NegativeLiouville.orbitSlice_derivative
+#print axioms GeometricAnalysis.NegativeLiouville.orbitSlice_derivative
+
+-- SliceDerivative
+#check GeometricAnalysis.NegativeLiouville.constant_derivative_slice
+#print axioms GeometricAnalysis.NegativeLiouville.constant_derivative_slice
+#check GeometricAnalysis.NegativeLiouville.constant_slice_estimate
+#print axioms GeometricAnalysis.NegativeLiouville.constant_slice_estimate
+
+-- SliceDistance
+#check GeometricAnalysis.NegativeLiouville.orbitSlice_continuous
+#print axioms GeometricAnalysis.NegativeLiouville.orbitSlice_continuous
+#check GeometricAnalysis.NegativeLiouville.initial_slice_bound
+#print axioms GeometricAnalysis.NegativeLiouville.initial_slice_bound
+#check GeometricAnalysis.NegativeLiouville.initial_perturbation_bound
+#print axioms GeometricAnalysis.NegativeLiouville.initial_perturbation_bound
+#check GeometricAnalysis.NegativeLiouville.compact_perturbation_bound
+#print axioms GeometricAnalysis.NegativeLiouville.compact_perturbation_bound
+#check GeometricAnalysis.NegativeLiouville.winding_slice_distance
+#print axioms GeometricAnalysis.NegativeLiouville.winding_slice_distance
+
+-- SliceFamily
+#check GeometricAnalysis.NegativeLiouville.sliceCoeff
+#print axioms GeometricAnalysis.NegativeLiouville.sliceCoeff
+#check GeometricAnalysis.NegativeLiouville.sliceFactor
+#print axioms GeometricAnalysis.NegativeLiouville.sliceFactor
+#check GeometricAnalysis.NegativeLiouville.sliceFactor_profile
+#print axioms GeometricAnalysis.NegativeLiouville.sliceFactor_profile
+#check GeometricAnalysis.NegativeLiouville.sliceFamily
+#print axioms GeometricAnalysis.NegativeLiouville.sliceFamily
+#check GeometricAnalysis.NegativeLiouville.sliceFamily_factor
+#print axioms GeometricAnalysis.NegativeLiouville.sliceFamily_factor
+#check GeometricAnalysis.NegativeLiouville.orbitSlice_factor
+#print axioms GeometricAnalysis.NegativeLiouville.orbitSlice_factor
+#check GeometricAnalysis.NegativeLiouville.orbitSlice_family
+#print axioms GeometricAnalysis.NegativeLiouville.orbitSlice_family
+#check GeometricAnalysis.NegativeLiouville.sliceFamily_fixed
+#print axioms GeometricAnalysis.NegativeLiouville.sliceFamily_fixed
+#check GeometricAnalysis.NegativeLiouville.sliceFamily_reconstruct
+#print axioms GeometricAnalysis.NegativeLiouville.sliceFamily_reconstruct
+
+-- SliceTangent
+#check GeometricAnalysis.NegativeLiouville.derivative_range_of_line
+#print axioms GeometricAnalysis.NegativeLiouville.derivative_range_of_line
+#check GeometricAnalysis.NegativeLiouville.compact_slice_tangent
+#print axioms GeometricAnalysis.NegativeLiouville.compact_slice_tangent
+#check GeometricAnalysis.NegativeLiouville.initial_operator_kernel
+#print axioms GeometricAnalysis.NegativeLiouville.initial_operator_kernel
+
+-- Strip
+#check GeometricAnalysis.NegativeLiouville.stripFactor
+#print axioms GeometricAnalysis.NegativeLiouville.stripFactor
+#check GeometricAnalysis.NegativeLiouville.stripK
+#print axioms GeometricAnalysis.NegativeLiouville.stripK
+#check GeometricAnalysis.NegativeLiouville.stripH
+#print axioms GeometricAnalysis.NegativeLiouville.stripH
+#check GeometricAnalysis.NegativeLiouville.strip_smooth
+#print axioms GeometricAnalysis.NegativeLiouville.strip_smooth
+#check GeometricAnalysis.NegativeLiouville.strip_jet
+#print axioms GeometricAnalysis.NegativeLiouville.strip_jet
+#check GeometricAnalysis.NegativeLiouville.strip_bounds
+#print axioms GeometricAnalysis.NegativeLiouville.strip_bounds
+#check GeometricAnalysis.NegativeLiouville.strip_solution
+#print axioms GeometricAnalysis.NegativeLiouville.strip_solution
+
+-- StripTrace
+#check GeometricAnalysis.NegativeLiouville.stripTrace
+#print axioms GeometricAnalysis.NegativeLiouville.stripTrace
+#check GeometricAnalysis.NegativeLiouville.stripTrace_mono
+#print axioms GeometricAnalysis.NegativeLiouville.stripTrace_mono
+#check GeometricAnalysis.NegativeLiouville.harmonic_normal_extrema
+#print axioms GeometricAnalysis.NegativeLiouville.harmonic_normal_extrema
+#check GeometricAnalysis.NegativeLiouville.strip_normal
+#print axioms GeometricAnalysis.NegativeLiouville.strip_normal
+
+-- StripWinding
+#check GeometricAnalysis.NegativeLiouville.strip_derivatives
+#print axioms GeometricAnalysis.NegativeLiouville.strip_derivatives
+#check GeometricAnalysis.NegativeLiouville.strip_signs
+#print axioms GeometricAnalysis.NegativeLiouville.strip_signs
+#check GeometricAnalysis.NegativeLiouville.strip_winding
+#print axioms GeometricAnalysis.NegativeLiouville.strip_winding
+#check GeometricAnalysis.NegativeLiouville.strip_existence
+#print axioms GeometricAnalysis.NegativeLiouville.strip_existence
+
+-- TiltResidual
+#check GeometricAnalysis.NegativeLiouville.orbitGauge
+#print axioms GeometricAnalysis.NegativeLiouville.orbitGauge
+#check GeometricAnalysis.NegativeLiouville.orbitGauge_eq_iff
+#print axioms GeometricAnalysis.NegativeLiouville.orbitGauge_eq_iff
+#check GeometricAnalysis.NegativeLiouville.smooth_orbitGauge
+#print axioms GeometricAnalysis.NegativeLiouville.smooth_orbitGauge
+#check GeometricAnalysis.NegativeLiouville.orbitGauge_deriv
+#print axioms GeometricAnalysis.NegativeLiouville.orbitGauge_deriv
+#check GeometricAnalysis.NegativeLiouville.tiltResidual
+#print axioms GeometricAnalysis.NegativeLiouville.tiltResidual
+#check GeometricAnalysis.NegativeLiouville.continuous_tiltResidual
+#print axioms GeometricAnalysis.NegativeLiouville.continuous_tiltResidual
+#check GeometricAnalysis.NegativeLiouville.smooth_tiltResidual
+#print axioms GeometricAnalysis.NegativeLiouville.smooth_tiltResidual
+#check GeometricAnalysis.NegativeLiouville.tiltResidual_derivative
+#print axioms GeometricAnalysis.NegativeLiouville.tiltResidual_derivative
+#check GeometricAnalysis.NegativeLiouville.orbitGauge_bound
+#print axioms GeometricAnalysis.NegativeLiouville.orbitGauge_bound
+#check GeometricAnalysis.NegativeLiouville.tiltResidual_compact
+#print axioms GeometricAnalysis.NegativeLiouville.tiltResidual_compact
+
+-- TubeCompact
+#check GeometricAnalysis.NegativeLiouville.tube_collective
+#print axioms GeometricAnalysis.NegativeLiouville.tube_collective
+#check GeometricAnalysis.NegativeLiouville.tube_decomposition
+#print axioms GeometricAnalysis.NegativeLiouville.tube_decomposition
+#check GeometricAnalysis.NegativeLiouville.tube_compact
+#print axioms GeometricAnalysis.NegativeLiouville.tube_compact
+
+-- TubeContinuation
+#check GeometricAnalysis.NegativeLiouville.tube_continuation
+#print axioms GeometricAnalysis.NegativeLiouville.tube_continuation
+
+-- TubeExpansion
+#check GeometricAnalysis.NegativeLiouville.tube_uniform_error
+#print axioms GeometricAnalysis.NegativeLiouville.tube_uniform_error
+#check GeometricAnalysis.NegativeLiouville.tube_remainder_eq
+#print axioms GeometricAnalysis.NegativeLiouville.tube_remainder_eq
+#check GeometricAnalysis.NegativeLiouville.tube_expansion
+#print axioms GeometricAnalysis.NegativeLiouville.tube_expansion
+
+-- TubeMap
+#check GeometricAnalysis.NegativeLiouville.tubeMap
+#print axioms GeometricAnalysis.NegativeLiouville.tubeMap
+#check GeometricAnalysis.NegativeLiouville.tubeMap_continuous
+#print axioms GeometricAnalysis.NegativeLiouville.tubeMap_continuous
+#check GeometricAnalysis.NegativeLiouville.tubeMap_compact
+#print axioms GeometricAnalysis.NegativeLiouville.tubeMap_compact
+#check GeometricAnalysis.NegativeLiouville.tubeMap_fixed
+#print axioms GeometricAnalysis.NegativeLiouville.tubeMap_fixed
+
+-- TubeWinding
+#check GeometricAnalysis.NegativeLiouville.tube_winding
+#print axioms GeometricAnalysis.NegativeLiouville.tube_winding
+
+-- Uniform
+#check GeometricAnalysis.NegativeLiouville.affine_critical
+#print axioms GeometricAnalysis.NegativeLiouville.affine_critical
+#check GeometricAnalysis.NegativeLiouville.affine_upper
+#print axioms GeometricAnalysis.NegativeLiouville.affine_upper
+
+-- VerticalFredholm
+#check GeometricAnalysis.NegativeLiouville.vertical_compact
+#print axioms GeometricAnalysis.NegativeLiouville.vertical_compact
+#check GeometricAnalysis.NegativeLiouville.verticalPart
+#print axioms GeometricAnalysis.NegativeLiouville.verticalPart
+#check GeometricAnalysis.NegativeLiouville.vertical_response
+#print axioms GeometricAnalysis.NegativeLiouville.vertical_response
+
+-- VerticalInverse
+#check GeometricAnalysis.NegativeLiouville.tilt_invertible
+#print axioms GeometricAnalysis.NegativeLiouville.tilt_invertible
+
+-- VerticalTube
+#check GeometricAnalysis.NegativeLiouville.vertical_continuity
+#print axioms GeometricAnalysis.NegativeLiouville.vertical_continuity
+#check GeometricAnalysis.NegativeLiouville.tilt_zero_iff
+#print axioms GeometricAnalysis.NegativeLiouville.tilt_zero_iff
+
+-- WeakDensity
+#check GeometricAnalysis.NegativeLiouville.Test.approx_C2
+#print axioms GeometricAnalysis.NegativeLiouville.Test.approx_C2
+#check GeometricAnalysis.NegativeLiouville.weak_inner_limit
+#print axioms GeometricAnalysis.NegativeLiouville.weak_inner_limit
+#check GeometricAnalysis.NegativeLiouville.weak_of_C2
+#print axioms GeometricAnalysis.NegativeLiouville.weak_of_C2
+
+-- Winding
+#check GeometricAnalysis.NegativeLiouville.boundaryDirection
+#print axioms GeometricAnalysis.NegativeLiouville.boundaryDirection
+#check GeometricAnalysis.NegativeLiouville.boundaryDirection_apply
+#print axioms GeometricAnalysis.NegativeLiouville.boundaryDirection_apply
+#check GeometricAnalysis.NegativeLiouville.boundaryWinding
+#print axioms GeometricAnalysis.NegativeLiouville.boundaryWinding
+#check GeometricAnalysis.NegativeLiouville.boundaryWinding_eq
+#print axioms GeometricAnalysis.NegativeLiouville.boundaryWinding_eq
+#check GeometricAnalysis.NegativeLiouville.boundaryWinding_regular
+#print axioms GeometricAnalysis.NegativeLiouville.boundaryWinding_regular
+#check GeometricAnalysis.NegativeLiouville.boundaryWinding_congr
+#print axioms GeometricAnalysis.NegativeLiouville.boundaryWinding_congr
+#check GeometricAnalysis.NegativeLiouville.boundaryWinding_smul
+#print axioms GeometricAnalysis.NegativeLiouville.boundaryWinding_smul
+#check GeometricAnalysis.NegativeLiouville.contour_eq_boundaryWinding
+#print axioms GeometricAnalysis.NegativeLiouville.contour_eq_boundaryWinding
+#check GeometricAnalysis.NegativeLiouville.exists_zero_of_winding
+#print axioms GeometricAnalysis.NegativeLiouville.exists_zero_of_winding
+
+-- WindingCompact
+#check GeometricAnalysis.NegativeLiouville.compact_approx_zero
+#print axioms GeometricAnalysis.NegativeLiouville.compact_approx_zero
+#check GeometricAnalysis.NegativeLiouville.compact_displacement_gap
+#print axioms GeometricAnalysis.NegativeLiouville.compact_displacement_gap
+#check GeometricAnalysis.NegativeLiouville.windingSide
+#print axioms GeometricAnalysis.NegativeLiouville.windingSide
+#check GeometricAnalysis.NegativeLiouville.exists_fixedPoint_of_winding_side
+#print axioms GeometricAnalysis.NegativeLiouville.exists_fixedPoint_of_winding_side
+#check GeometricAnalysis.NegativeLiouville.exists_fixedPoint_of_product_winding
+#print axioms GeometricAnalysis.NegativeLiouville.exists_fixedPoint_of_product_winding
+
+-- WindingContinuation
+#check GeometricAnalysis.NegativeLiouville.exists_fixedPoint_of_product_winding_segment
+#print axioms GeometricAnalysis.NegativeLiouville.exists_fixedPoint_of_product_winding_segment
+#check GeometricAnalysis.NegativeLiouville.segment_ne_zero_of_scaled_error
+#print axioms GeometricAnalysis.NegativeLiouville.segment_ne_zero_of_scaled_error
+#check GeometricAnalysis.NegativeLiouville.exists_fixedPoint_of_product_winding_approx
+#print axioms GeometricAnalysis.NegativeLiouville.exists_fixedPoint_of_product_winding_approx
+#check GeometricAnalysis.NegativeLiouville.exists_fixedPoint_of_product_winding_faces
+#print axioms GeometricAnalysis.NegativeLiouville.exists_fixedPoint_of_product_winding_faces
+#check GeometricAnalysis.NegativeLiouville.exists_fixedPoint_of_winding_asymptotics
+#print axioms GeometricAnalysis.NegativeLiouville.exists_fixedPoint_of_winding_asymptotics
+
+-- WindingDegree
+#check GeometricAnalysis.NegativeLiouville.boundaryWinding_homotopy
+#print axioms GeometricAnalysis.NegativeLiouville.boundaryWinding_homotopy
+#check GeometricAnalysis.NegativeLiouville.boundaryWinding_of_norm_sub_lt
+#print axioms GeometricAnalysis.NegativeLiouville.boundaryWinding_of_norm_sub_lt
+#check GeometricAnalysis.NegativeLiouville.exists_zero_of_norm_sub_lt
+#print axioms GeometricAnalysis.NegativeLiouville.exists_zero_of_norm_sub_lt
+#check GeometricAnalysis.NegativeLiouville.eventually_winding_eq
+#print axioms GeometricAnalysis.NegativeLiouville.eventually_winding_eq
+#check GeometricAnalysis.NegativeLiouville.eventually_exists_zero_of_winding
+#print axioms GeometricAnalysis.NegativeLiouville.eventually_exists_zero_of_winding
+#check GeometricAnalysis.NegativeLiouville.eventually_zero_of_scaled_winding
+#print axioms GeometricAnalysis.NegativeLiouville.eventually_zero_of_scaled_winding
+#check GeometricAnalysis.NegativeLiouville.boundaryWinding_id
+#print axioms GeometricAnalysis.NegativeLiouville.boundaryWinding_id
+#check GeometricAnalysis.NegativeLiouville.boundaryWinding_star
+#print axioms GeometricAnalysis.NegativeLiouville.boundaryWinding_star
+
+-- WindingExistence
+#check GeometricAnalysis.NegativeLiouville.harmonic_winding_smooth_rep
+#print axioms GeometricAnalysis.NegativeLiouville.harmonic_winding_smooth_rep
+#check GeometricAnalysis.NegativeLiouville.exists_solution_of_harmonic_winding
+#print axioms GeometricAnalysis.NegativeLiouville.exists_solution_of_harmonic_winding
+#check GeometricAnalysis.NegativeLiouville.harmonicLift
+#print axioms GeometricAnalysis.NegativeLiouville.harmonicLift
+#check GeometricAnalysis.NegativeLiouville.harmonicLift_eqOn
+#print axioms GeometricAnalysis.NegativeLiouville.harmonicLift_eqOn
+#check GeometricAnalysis.NegativeLiouville.curvatureWinding
+#print axioms GeometricAnalysis.NegativeLiouville.curvatureWinding
+#check GeometricAnalysis.NegativeLiouville.curvatureWinding_eq
+#print axioms GeometricAnalysis.NegativeLiouville.curvatureWinding_eq
+#check GeometricAnalysis.NegativeLiouville.Solution.IsClassical
+#print axioms GeometricAnalysis.NegativeLiouville.Solution.IsClassical
+#check GeometricAnalysis.NegativeLiouville.exists_solution_of_winding
+#print axioms GeometricAnalysis.NegativeLiouville.exists_solution_of_winding
+
+-- WindingProduct
+#check GeometricAnalysis.NegativeLiouville.unitBall_degree_homotopy
+#print axioms GeometricAnalysis.NegativeLiouville.unitBall_degree_homotopy
+#check GeometricAnalysis.NegativeLiouville.product_degree_eq_winding
+#print axioms GeometricAnalysis.NegativeLiouville.product_degree_eq_winding
+#check GeometricAnalysis.NegativeLiouville.exists_zero_of_product_winding
+#print axioms GeometricAnalysis.NegativeLiouville.exists_zero_of_product_winding

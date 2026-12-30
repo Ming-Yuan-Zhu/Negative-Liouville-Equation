@@ -1,0 +1,8 @@
+/.lake/
+/.vscode/
+.DS_Store
+*.olean
+*.olean.*
+*.ilean
+*.ir
+*.log
